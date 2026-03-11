@@ -1,0 +1,7 @@
+version: "3"
+
+services:
+  sales-ai:
+    build: .
+    ports:
+      - "8080:8080"
