@@ -3,7 +3,6 @@ package com.rabbittai.sales_insight_automator.controller;
 import com.rabbittai.sales_insight_automator.service.AIService;
 import com.rabbittai.sales_insight_automator.service.EmailService;
 import com.rabbittai.sales_insight_automator.service.FileParserService;
-
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -35,9 +34,13 @@ public class UploadController {
         // Generate AI summary
         String summary = ai.generateSummary(data);
 
-        // Send summary to email
-        email.send(emailId, summary);
+        // Try sending email but don't crash if SMTP fails
+        try {
+            email.send(emailId, summary);
+        } catch (Exception e) {
+            System.out.println("Email sending failed: " + e.getMessage());
+        }
 
-        return "Summary sent successfully";
+        return "Sales summary generated successfully";
     }
 }
